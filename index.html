@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi niña 💕</title>
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #100d18, #29143d, #160e20);
+    font-family: Georgia, serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #d6a8ff;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #e5d5f5;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: #8c52c7;
+    margin: 30px auto;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 12px 35px #0008;
+    transition: transform 0.5s;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #bd8bea;
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 4;
+}
+
+.front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, #a56bd8, #7036a5);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    z-index: 5;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36px;
+    transition: opacity .3s;
+}
+
+.letter {
+    position: absolute;
+    width: 250px;
+    height: 150px;
+    background: #fff6ff;
+    color: #30213d;
+    top: 15px;
+    left: 15px;
+    border-radius: 6px;
+    padding: 20px;
+    transition: transform 1s, height 1s;
+    z-index: 2;
+}
+
+.letter p {
+    font-size: 13px;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-120px);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.instruction {
+    color: #e4c6ff;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.full-letter {
+    display: none;
+    background: #fff7ff;
+    color: #30213d;
+    padding: 30px 23px;
+    border-radius: 18px;
+    margin-top: 35px;
+    text-align: left;
+    line-height: 1.8;
+    box-shadow: 0 10px 40px #0007;
+    animation: appear 1s ease;
+}
+
+.full-letter h2 {
+    text-align: center;
+    color: #8846b5;
+    margin-bottom: 22px;
+}
+
+.full-letter p {
+    margin-bottom: 17px;
+}
+
+.signature {
+    text-align: center;
+    color: #a23c77;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cat {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+button {
+    background: #a45bd1;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 25px;
+    font-size: 15px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c17be9;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #d6b5f0;
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="cat">🎀</div>
+
+    <h1>Para mi niña 💕</h1>
+
+    <p class="subtitle">
+        Tengo algo especial para ti...
+    </p>
+    <div class="characters">
+
+    <div class="character">
+        <div style="font-size:85px;">💕🎀</div>
+        <div class="character-name">
+            Mi princesa
+        </div>
+    </div>
+
+    <div class="character">
+        <div style="font-size:85px;">🏎️🏁</div>
+        <div class="character-name">
+            
+        </div>
+    </div>
+
+</div>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+
+        <div class="letter">
+            <p style="text-align:center; font-size:24px;">
+                💕
+            </p>
+            <p style="text-align:center; margin-top:10px;">
+                Una pequeña sorpresa para ti.
+            </p>
+        </div>
+
+        <div class="flap"></div>
+        <div class="front"></div>
+
+        <div class="seal">💕</div>
+
+    </div>
+
+    <p class="instruction" id="instruction">
+        Toca el sobre para descubrir tu sorpresa 💌
+    </p>
+
+    <div class="full-letter" id="fullLetter">
+
+        <h2>Mi niña hermosa 💕</h2>
+
+        <p>
+            Quiero regalarte algo diferente, algo que puedas
+            abrir cuando quieras y que te recuerde lo mucho
+            que significas para mí.
+        </p>
+
+        <p>
+            Quizás no sea el regalo más grande del mundo,
+            pero está hecho con mucho cariño y con la
+            intención de sacarte una sonrisa.
+        </p>
+
+        <p>
+            Quiero que sepas que me encanta tenerte en mi vida,
+            compartir momentos contigo y descubrir cada día
+            un poquito más de esa personita tan especial que eres.
+        </p>
+
+        <p>
+            Y aunque a veces no encuentre las palabras exactas
+            para expresar lo que siento, quiero que nunca dudes
+            del cariño tan bonito que te tengo.
+        </p>
+
+        <p>
+            Espero poder seguir creando recuerdos contigo,
+            compartiendo risas y disfrutando de todas esas
+            pequeñas cosas que hacen especial nuestra historia.
+        </p>
+
+        <div class="signature">
+            Con muchísimo amor 💕
+        </div>
+
+        <button onclick="showFinal()">Una última cosita...</button>
+
+        <p id="finalMessage" style="display:none; text-align:center; margin-top:25px; color:#8846b5;">
+            Si volviera a elegir un lugar bonito en este mundo,
+            elegiría cada momento que puedo compartir contigo. 💕
+        </p>
+
+    </div>
+
+    <div class="footer">
+        Hecho especialmente para ti 💜
+    </div>
+
+</div>
+
+<script>
+
+let opened = false;
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    document.getElementById("instruction")
+        .textContent = "Una carta hecha especialmente para ti 💕";
+
+    setTimeout(() => {
+        document.getElementById("fullLetter").style.display = "block";
+    }, 1100);
+
+}
+
+function showFinal() {
+
+    document.getElementById("finalMessage").style.display = "block";
+
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = "💕";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 800);
+
+</script>
+
+</body>
+</html>
